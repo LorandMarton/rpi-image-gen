@@ -15,7 +15,35 @@ const config = {
   trailingSlash: true,
   onBrokenLinks: 'warn',
 
-  plugins: ['@asciidoc-js/docusaurus-asciidoc'],
+  plugins: [
+    '@asciidoc-js/docusaurus-asciidoc',
+
+    [
+      './plugins/upstream-html-docs',
+      {
+        sourceDir: '../docs',
+        routeBasePath: 'html',
+        addLegacyDocsAliases: true,
+
+        extraAliases: {
+          // Fixes source page:
+          // /layer/rpi/device/provisioning/idp/
+          // link ../../../../provisioning/index.html
+          'layer/provisioning/index.html': 'provisioning/index.html',
+
+          // Fixes source page:
+          // /layer/rpi/device/splash-screen/
+          // link ../base/core-essential.adoc
+          'layer/rpi/device/base/core-essential.adoc': 'layer/core-essential.html',
+
+          // Fixes source page:
+          // /layer/rpi/device/splash-screen/
+          // link ../device/boot-firmware.adoc
+          'layer/rpi/device/device/boot-firmware.adoc': 'layer/rpi-boot-firmware.html',
+        },
+      },
+    ],
+  ],
 
   markdown: {
     format: 'detect',
@@ -29,14 +57,16 @@ const config = {
       '@easyops-cn/docusaurus-search-local',
       {
         hashed: false,
+
+        // Search the Docusaurus docs/source-doc browser
         indexDocs: true,
-        indexBlog: false,
+
+        // Do not index custom /html/... routes for now
         indexPages: false,
 
-        // Docs are now served from the root route tree.
-        docsRouteBasePath: '/',
+        indexBlog: false,
 
-        // Docs are sourced from the repository root, relative to website/.
+        docsRouteBasePath: '/',
         docsDir: '..',
 
         language: ['en'],
@@ -86,6 +116,7 @@ const config = {
           exclude: [
             'website/**',
             'docs/index.md',
+            'layer/rpi/schemas/**/*.md',
             'node_modules/**',
             '**/node_modules/**',
           ],
@@ -118,6 +149,11 @@ const config = {
             sidebarId: 'referenceSidebar',
             position: 'left',
             label: 'Reference',
+          },
+          {
+            to: '/html/',
+            label: 'Generated HTML',
+            position: 'left',
           },
           {
             href: 'https://github.com/LorandMarton/rpi-image-gen',

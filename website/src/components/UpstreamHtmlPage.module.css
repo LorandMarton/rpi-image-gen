@@ -1,0 +1,83 @@
+.sourceNote {
+  margin-bottom: 1.5rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.9rem;
+}
+
+.upstreamHtml {
+  max-width: 100%;
+}
+
+.upstreamHtml :global(.header) {
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+}
+
+.upstreamHtml :global(.section) {
+  margin-bottom: 2rem;
+}
+
+.upstreamHtml :global(.back-link) {
+  margin-bottom: 1rem;
+}
+
+.upstreamHtml :global(.badge),
+.upstreamHtml :global(.category-badge) {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.25rem;
+  background: var(--ifm-color-primary);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-right: 0.35rem;
+}
+
+.upstreamHtml :global(.policy-immediate),
+.upstreamHtml :global(.policy-lazy),
+.upstreamHtml :global(.policy-force),
+.upstreamHtml :global(.policy-skip) {
+  color: white;
+  text-decoration: none;
+}
+
+.upstreamHtml table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.upstreamHtml th,
+.upstreamHtml td {
+  border: 1px solid var(--ifm-table-border-color);
+  padding: 0.5rem;
+  vertical-align: top;
+}
+
+.upstreamHtml th {
+  background: var(--ifm-table-stripe-background);
+}
+
+.upstreamHtml pre {
+  padding: 1rem;
+  overflow-x: auto;
+  border-radius: var(--ifm-code-border-radius);
+  background: var(--ifm-pre-background);
+}
+
+.upstreamHtml code {
+  font-family: var(--ifm-font-family-monospace);
+}
+
+.upstreamHtml :global(.layer-card),
+.upstreamHtml :global(.info-card),
+.upstreamHtml :global(.variable-card) {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: var(--ifm-background-surface-color);
+}
