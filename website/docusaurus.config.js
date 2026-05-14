@@ -13,74 +13,31 @@ const config = {
   projectName: 'rpi-image-gen',
 
   trailingSlash: true,
-
   onBrokenLinks: 'warn',
-  // onBrokenMarkdownLinks: 'warn',
 
-plugins: [
-  '@asciidoc-js/docusaurus-asciidoc',
+  plugins: ['@asciidoc-js/docusaurus-asciidoc'],
 
-  [
-    '@docusaurus/plugin-content-docs',
-    {
-      id: 'reference',
-      path: '..',
-      routeBasePath: 'reference',
-      sidebarPath: './sidebarsReference.js',
-      include: [
-        'README.adoc',
-
-        'bin/**/*.adoc',
-
-        'contrib/**/*.adoc',
-        'contrib/**/*.md',
-
-        'device/**/*.adoc',
-
-        'examples/**/*.adoc',
-        'examples/**/*.md',
-
-        'image/**/*.adoc',
-
-        'layer/**/*.adoc',
-        'layer/**/*.md',
-
-        'site/**/*.adoc',
-
-        'templates/**/*.md',
-      ],
-      exclude: [
-        'website/**',
-        'docs/**',
-        'node_modules/**',
-        '**/node_modules/**',
-      ],
-      editUrl:
-        'https://github.com/LorandMarton/rpi-image-gen/tree/master/',
+  markdown: {
+    format: 'detect',
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
     },
-  ],
-],
-
-markdown: {
-  format: 'detect',
-  hooks: {
-    onBrokenMarkdownLinks: 'warn',
   },
-},
 
   themes: [
     [
       '@easyops-cn/docusaurus-search-local',
       {
-        // Keep this false because our docs are loaded from multiple folders
-        // outside the Docusaurus website/ directory.
         hashed: false,
-
         indexDocs: true,
         indexBlog: false,
         indexPages: false,
 
-        docsRouteBasePath: ['/', 'reference'],
+        // Docs are now served from the root route tree.
+        docsRouteBasePath: '/',
+
+        // Docs are sourced from the repository root, relative to website/.
+        docsDir: '..',
 
         language: ['en'],
         searchBarPosition: 'right',
@@ -96,13 +53,45 @@ markdown: {
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
         docs: {
-          path: '../docs',
+          // Important: use the repo root as the single docs source root.
+          path: '..',
           routeBasePath: '/',
           sidebarPath: './sidebars.js',
-          include: ['**/*.adoc'],
-          exclude: ['index.md'],
+
+          include: [
+            'README.adoc',
+
+            'docs/**/*.adoc',
+
+            'bin/**/*.adoc',
+
+            'contrib/**/*.adoc',
+            'contrib/**/*.md',
+
+            'device/**/*.adoc',
+
+            'examples/**/*.adoc',
+            'examples/**/*.md',
+
+            'image/**/*.adoc',
+
+            'layer/**/*.adoc',
+            'layer/**/*.md',
+
+            'site/**/*.adoc',
+
+            'templates/**/*.md',
+          ],
+
+          exclude: [
+            'website/**',
+            'docs/index.md',
+            'node_modules/**',
+            '**/node_modules/**',
+          ],
+
           editUrl:
-            'https://github.com/LorandMarton/rpi-image-gen/tree/master/docs/',
+            'https://github.com/LorandMarton/rpi-image-gen/tree/master/',
         },
         blog: false,
         theme: {
@@ -126,7 +115,6 @@ markdown: {
           },
           {
             type: 'docSidebar',
-            docsPluginId: 'reference',
             sidebarId: 'referenceSidebar',
             position: 'left',
             label: 'Reference',
@@ -146,27 +134,27 @@ markdown: {
             items: [
               {
                 label: 'Overview',
-                to: '/',
+                to: '/docs/',
               },
               {
                 label: 'Execution',
-                to: '/execution/',
+                to: '/docs/execution/',
               },
               {
                 label: 'Configuration',
-                to: '/config/',
+                to: '/docs/config/',
               },
               {
                 label: 'Layers',
-                to: '/layer/',
+                to: '/docs/layer/',
               },
               {
                 label: 'Provisioning',
-                to: '/provisioning/',
+                to: '/docs/provisioning/',
               },
               {
                 label: 'Reference',
-                to: '/reference/README/',
+                to: '/',
               },
             ],
           },
